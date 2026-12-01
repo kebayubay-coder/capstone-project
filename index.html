@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Young Chef's Club - Colegio De Sta. Rosa Makati Inc.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Lora:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-image: url("https://i.pinimg.com/736x/ef/7c/2d/ef7c2dd73b0fbab68d542f6d4ace5960.jpg");
+      background-repeat: repeat;
+      background-size: 400px;
+      font-family: 'Fredoka', Arial, sans-serif;
+      color: #c9186b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    input[name="nav-tabs"] {
+      display: none;
+    }
+
+    /* Top Brown Header Bar */
+    .top-bar {
+      background-color: #6b5244;
+      color: #ffffff;
+      padding: 18px 40px 18px 230px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+
+    .logo {
+      position: absolute;
+      top: 10px;
+      left: 35px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: contain;
+      z-index: 10;
+    }
+
+
+    nav {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 40px 10px 230px;
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    nav label {
+      background-color: #d6ecf8;
+      color: #1a4b6e;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 10px 28px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: 0.2s;
+      user-select: none;
+    }
+
+    nav label:hover,
+    #tab-home:checked ~ nav label[for="tab-home"],
+    #tab-about:checked ~ nav label[for="tab-about"],
+    #tab-gallery:checked ~ nav label[for="tab-gallery"],
+    #tab-contact:checked ~ nav label[for="tab-contact"] {
+      background-color: #e61c82;
+      color: #ffffff;
+    }
+
+    /* Main Club Title */
+    .club-title {
+      text-align: center;
+      color: #e61c82;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin: 20px auto 25px auto;
+      text-shadow: 2px 2px 0px #ffffff;
+    }
+
+    .tab-section {
+      display: none;
+      flex: 1;
+    }
+
+    #tab-home:checked ~ #home,
+    #tab-about:checked ~ #about,
+    #tab-gallery:checked ~ #gallery,
+    #tab-contact:checked ~ #contact {
+      display: block;
+    }
+
+    /* Reusable White Card */
+    .white-card {
+      max-width: 1100px;
+      margin: 0 auto 35px auto;
+      background-color: #ffffff;
+      border-radius: 25px;
+      padding: 30px 35px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .section-heading {
+      color: #e61c82;
+      font-size: 32px;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+
+    .gallery-category {
+      color: #c9186b;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .category-header .gallery-category {
+      margin-bottom: 0;
+    }
+
+    .side-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .dates-banner {
+      background-color: #d6ecf8;
+      color: #1a4b6e;
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .cause-tag {
+      margin-top: 20px;
+      background-color: #ffe3f1;
+      color: #c9186b;
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 15px;
+    }
+
+
+    .signing-out-card {
+      background-color: #ffe6f2;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #ffd4ea 0px,
+        #ffd4ea 24px,
+        #fff5fa 24px,
+        #fff5fa 48px
+      );
+      border: 4px solid #e61c82;
+    }
+
+    .finale-grid {
+      display: grid;
+      grid-template-columns: 170px minmax(250px, 1fr) 170px;
+      gap: 18px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .finale-side-photos {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .finale-side-photos img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .finale-side-photos img:hover {
+      transform: scale(1.03);
+    }
+
+    .finale-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .finale-title {
+      font-family: 'Lora', Georgia, serif;
+      color: #e61c82;
+      font-size: 40px;
+      line-height: 1.1;
+      text-shadow: 2px 2px 0px #ffffff;
+    }
+
+    .finale-year {
+      color: #c9186b;
+      font-size: 32px;
+      font-weight: 700;
+      text-shadow: 2px 2px 0px #ffffff;
+    }
+
+    .finale-video {
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      background-color: #2b1a22;
+    }
+
+    .signing-out-banner {
+      font-family: 'Lora', Georgia, serif;
+      color: #e61c82;
+      font-size: 42px;
+      font-weight: 700;
+      margin-top: 4px;
+      text-shadow: 2px 2px 0px #ffffff;
+    }
+
+    .officers-note {
+      margin-top: 18px;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: #1a4b6e;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .slider {
+      width: 100%;
+      max-width: 720px;
+      height: 400px;
+      margin: 10px auto;
+      overflow: hidden;
+      border: 6px solid #e61c82;
+      border-radius: 18px;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      height: 100%;
+      animation: slide 9s infinite;
+    }
+
+    .slides img {
+      width: 33.33%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes slide {
+      0%, 25%   { transform: translateX(0%); }
+      33%, 58%  { transform: translateX(-33.33%); }
+      66%, 91%  { transform: translateX(-66.66%); }
+      100%      { transform: translateX(0%); }
+    }
+
+    .about-wrapper {
+      max-width: 1100px;
+      margin: 0 auto 45px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 35px;
+      align-items: flex-start;
+    }
+
+    .left-photos {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .left-photos img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border: 6px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .about-card {
+      flex: 1.05;
+      background-color: #ffffff;
+      border-radius: 25px;
+      padding: 28px 32px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .about-card p {
+      color: #c9186b;
+      font-size: 16.5px;
+      line-height: 1.55;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .photo-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      max-width: 310px;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 4px solid #e61c82;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.03);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 14px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: #e61c82;
+      color: #ffffff;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+
+    .contact-info {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #1a4b6e;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #6b5244;
+      color: #ffffff;
+      text-align: center;
+      padding: 16px;
+      font-size: 15px;
+      margin-top: auto;
+    }
+
+    /* Simple mobile adjustment */
+    @media (max-width: 860px) {
+      .finale-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .finale-side-photos {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .finale-side-photos img {
+        width: 145px;
+        height: 110px;
+      }
+
+      .finale-title,
+      .signing-out-banner {
+        font-size: 32px;
+      }
+
+      .finale-year {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .logo {
+        position: static;
+        display: block;
+        margin: 15px auto 5px auto;
+        width: 120px;
+        height: 120px;
+      }
+
+      .top-bar,
+      nav {
+        padding-left: 20px;
+        padding-right: 20px;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .top-bar {
+        font-size: 24px;
+      }
+
+      .club-title {
+        font-size: 42px;
+      }
+
+      .about-wrapper {
+        flex-direction: column;
+      }
+
+      .slider {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <input type="radio" name="nav-tabs" id="tab-home" checked>
+  <input type="radio" name="nav-tabs" id="tab-about">
+  <input type="radio" name="nav-tabs" id="tab-gallery">
+  <input type="radio" name="nav-tabs" id="tab-contact">
+
+  <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\csrm logo.png" alt="Colegio De Sta. Rosa Logo" class="logo">
+
+  <div class="top-bar">
+    Colegio De Sta. Rosa Makati Inc.
+  </div>
+
+
+  <nav>
+    <label for="tab-home">HOME</label>
+    <label for="tab-about">ABOUT</label>
+    <label for="tab-gallery">GALLERY</label>
+    <label for="tab-contact">CONTACT</label>
+  </nav>
+
+  <h1 class="club-title">YOUNG CHEF'S<br>CLUB</h1>
+
+  <!-- HOME TAB -->
+  <div id="home" class="tab-section">
+    <div class="white-card">
+      <h2 class="section-heading">✧ ♡ WELCOME TO OUR KITCHEN ✧ ♡</h2>
+      <div class="slider">
+        <div class="slides">
+          <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\slide 1.jpg" alt="Young Chef's Club highlight 1">
+          <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\slide 2.jpg" alt="Young Chef's Club highlight 2">
+          <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\slide 3.jpg" alt="Young Chef's Club highlight 3">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="about" class="tab-section">
+    <div class="about-wrapper">
+      <div class="left-photos">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\ABOUT 1.jpg"alt="Young Chef's Club Cooking 1">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\ABOUT 2.jpg"alt="Young Chef's Club Cooking 2">
+      </div>
+      <div class="about-card">
+        <h2 class="section-heading">₊˚⊹ᰔ ABOUT US ₊˚⊹ᰔ</h2>
+        <p>We are a close-knit group of aspiring Rosenian youth united by a shared dream: to fill the stomachs and warm the hearts of many with the food we create. Built on a foundation of passion, love, and a drive for perfection, every dish we prepare is crafted with care and packed with delicious, satisfying flavors.</p>
+        <p>Under the dedicated guidance of our club moderator, Mrs. Jody Madrid, we treat cooking as both an art and a science. We carefully measure every ingredient with precision to ensure that each recipe turns out just right, from the very first prep step to the final garnish. More than just making great food, we believe in the joy of sharing. We serve with true generosity—not only in the welcoming spirit we offer to everyone who wants a taste of our culinary gems, but also in the hearty, abundant portions we place on every plate. Whether we are baking sweet treats or cooking savory meals, the Young Chef's Club is dedicated to bringing people together, one delicious bite at a time.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="gallery" class="tab-section">
+    <div class="white-card">
+      <h2 class="section-heading">⊹₊˚‧︵‿₊୨ᰔ୧₊‿︵‧˚₊⊹ Memories ⊹₊˚‧︵‿₊୨ᰔ୧₊‿︵‧˚₊⊹ </h2>
+      <h3 class="gallery-category">COOKIES</h3>
+      <div><span class="dates-banner">Friday, August 29, 2025</span></div>
+      <div class="photo-grid">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\COOKIES 1.jpg" alt="Cookies photo 1">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\COOKIES 2.jpg" alt="Cookies photo 2">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\COOKIES 3.jpg" alt="Cookies photo 3">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\COOKIES 4.jpg" alt="Cookies photo 4">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\COOKIES 5.jpg" alt="Cookies photo 5">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\COOKIES 6.jpg" alt="Cookies photo 6">
+      </div>
+    </div>
+
+    <div class="white-card">
+      <h3 class="gallery-category">CHOCOLATE CHIP MUFFINS</h3>
+      <div><span class="dates-banner">Friday, October 3, 2025</span></div>
+      <div class="photo-grid">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\MUFFINS 1.jpg" alt="Chocolate chip muffins photo 1">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\MUFFINS 2.jpg" alt="Chocolate chip muffins photo 2">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\MUFFINS 3.jpg" alt="Chocolate chip muffins photo 3">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\MUFFINS 4.jpg" alt="Chocolate chip muffins photo 4">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\MUFFINS 5.jpg" alt="Chocolate chip muffins photo 5">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\MUFFINS 6.jpg" alt="Chocolate chip muffins photo 6">
+      </div>
+    </div>
+
+    <div class="white-card">
+      <h3 class="gallery-category">GARLIC BREAD AND CARBONARA</h3>
+      <div><span class="dates-banner">Friday, October 24, 2025</span></div>
+      <div class="photo-grid">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CARBONARA 1.jpg" alt="Garlic bread and carbonara photo 1">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CARBONARA 2.jpg" alt="Garlic bread and carbonara photo 2">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CARBONARA 3.jpg" alt="Garlic bread and carbonara photo 3">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CARBONARA 4.jpg" alt="Garlic bread and carbonara photo 4">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CARBONARA 5.jpg" alt="Garlic bread and carbonara photo 5">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CARBONARA 6.jpg" alt="Garlic bread and carbonara photo 6">
+      </div>
+      <div><span class="cause-tag">COOKING FOR A CAUSE</span></div>
+    </div>
+
+    <div class="white-card">
+      <h3 class="gallery-category">BANANA SPLIT ICE CREAM</h3>
+      <div class="photo-grid">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\BANANA 1.jpg" alt="Banana split ice cream photo 1">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\BANANA 2.jpg" alt="Banana split ice cream photo 2">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\BANANA 3.jpg" alt="Banana split ice cream photo 3">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\BANANA 4.jpg" alt="Banana split ice cream photo 4">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\BANANA 5.jpg" alt="Banana split ice cream photo 5">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\BANANA 6.jpg" alt="Banana split ice cream photo 6">
+      </div>
+    </div>
+
+    <div class="white-card">
+      <h3 class="gallery-category">PIZZA AND PIZZA BREAD</h3>
+      <div class="photo-grid">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\PIZZA 1.jpg" alt="Pizza and pizza bread photo 1">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\PIZZA 2.jpg" alt="Pizza and pizza bread photo 2">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\PIZZA 3.jpg" alt="Pizza and pizza bread photo 3">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\PIZZA 4.jpg" alt="Pizza and pizza bread photo 4">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\PIZZA 5.jpg" alt="Pizza and pizza bread photo 5">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\PIZZA 6.jpg" alt="Pizza and pizza bread photo 6">
+      </div>
+    </div>
+
+    <div class="white-card">
+      <div class="category-header">
+        <h3 class="gallery-category">CUPCAKES</h3>
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\maya logo.webp" alt="Maya logo" class="side-logo">
+      </div>
+      <div class="photo-grid">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CUPCAKES 1.jpg" alt="Cupcakes photo 1">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CUPCAKES 2.jpg" alt="Cupcakes photo 2">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CUPCAKES 3.jpg" alt="Cupcakes photo 3">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CUPCAKES 4.jpg" alt="Cupcakes photo 4">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CUPCAKES 5.jpg" alt="Cupcakes photo 5">
+        <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\CUPCAKES 6.jpg" alt="Cupcakes photo 6">
+      </div>
+    </div>
+
+    <!-- LAST SLIDE: SIGNING OUT -->
+    <div class="white-card signing-out-card">
+      <div class="finale-grid">
+        <div class="finale-side-photos">
+          <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\541057063_31115349134747209_6825025598628564705_n (1).jpg" alt="Culinary Club finale photo 1">
+          <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\END 2.jpg" alt="Culinary Club finale photo 2">
+          <img src="C:\Users\Karina\Pictures\Camera Roll\New folder\END 1.jpg" alt="Culinary Club finale photo 3">
+        </div>
+
+        <div class="finale-center">
+          <h3 class="finale-title">Cullinary Club</h3>
+          <div class="finale-year">2025-2026</div>
+
+          <video class="finale-video" controls preload="metadata">
+            <source src="C:\Users\Karina\Downloads\AQMAbG3XoeNF98pIfH1yIuCP1-A79bt5dQy79j_X1LnWwrMHclNVYDPiUFB-VJilU1_F5ROEY-Arfp2p6KGhSCylgWKAS0VtXeF4A_Oigg (1).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+
+          <div class="signing-out-banner">Signing Out!</div>
+        </div>
+
+ <div class="finale-side-photos">
+  <img src="images/626518152_1629132958112884_5555135790146721080_n.jpg" alt="Culinary Club finale photo 4">
+  <img src="images/598575457_2499411213810139_5182496385323236041_n.jpg" alt="Culinary Club finale photo 5">
+  <img src="images/END 4.jpg" alt="Culinary Club finale photo 6">
+</div>
+
+      <div class="officers-note">
+        Signing off with gratitude from Club Moderator Mrs. Jody Madrid, President Ariel Soriano, Vice President Sophia Tabunar, and Secretary Gian Sophia Delfin.
+      </div>
+    </div>
+  </div>
+
+
+  <div id="contact" class="tab-section">
+    <div class="white-card">
+      <h2 class="section-heading">✧ ♡ CONTACT US ✧ ♡</h2>
+      <div class="contact-info">
+        <p>School: Colegio De Sta. Rosa Makati Inc.</p>
+        <p>Club Moderator: Mrs. Jody Madrid</p>
+        <p>Have questions or event ideas? Reach out through your club moderator or school office!</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close enlarged photo">&times;</button>
+    <img id="lightbox-img" src="" alt="Enlarged gallery photo">
+  </div>
+
+  <footer>
+    Young Chef's Club • Colegio De Sta. Rosa Makati Inc.
+  </footer>
+
+  <script>
+    const galleryPhotos = document.querySelectorAll('.photo-grid img, .finale-side-photos img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeBtn = document.getElementById('lightbox-close');
+
+    
+    galleryPhotos.forEach((photo) => {
+      photo.addEventListener('click', () => {
+        lightboxImg.src = photo.src;
+        lightboxImg.alt = photo.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  </script>
+
+</body>
+</html>
