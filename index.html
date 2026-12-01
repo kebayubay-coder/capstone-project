@@ -684,24 +684,32 @@
   </footer>
 
 <script>
-  const tabButtons = document.querySelectorAll('nav button[data-tab]');
-  const tabSections = document.querySelectorAll('.tab-section');
+    const galleryPhotos = document.querySelectorAll('.photo-grid img, .finale-side-photos img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const closeBtn = document.getElementById('lightbox-close');
 
-  function showTab(tabId) {
-    tabSections.forEach((section) => {
-      section.style.display = section.id === tabId ? 'block' : 'none';
+    galleryPhotos.forEach((photo) => {
+      photo.addEventListener('click', () => {
+        lightboxImg.src = photo.src;
+        lightboxImg.alt = photo.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
     });
-    tabButtons.forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.tab === tabId);
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
     });
-  }
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => showTab(btn.dataset.tab));
-  });
-
-  showTab('home');
-</script>
+  </script>
 
 </body>
 </html>
